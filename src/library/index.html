@@ -1,0 +1,150 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Study Library</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            max-width: 760px;
+            margin: 32px auto;
+            padding: 0 16px;
+            font: 15px system-ui, sans-serif;
+        }
+
+        h1 {
+            font-size: 22px;
+        }
+
+        #empty {
+            opacity: .7;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 4px;
+            border-bottom: 1px solid #8884;
+        }
+
+        li.done .title {
+            text-decoration: line-through;
+            opacity: .55;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .title {
+            display: block;
+            font-weight: 600;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .title:hover {
+            text-decoration: underline;
+        }
+
+        .meta {
+            font-size: 12px;
+            opacity: .65;
+            margin-top: 2px;
+        }
+
+        button {
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #8886;
+            background: transparent;
+            color: inherit;
+        }
+
+        button:hover {
+            background: #8883;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 40px;
+        }
+
+        .group {
+            margin: 16px 0;
+        }
+
+        .group h3 {
+            font-size: 15px;
+            margin: 0 0 4px;
+        }
+
+        .group h3 a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .group h3 a:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            padding: 4px 0;
+        }
+
+        .note a {
+            flex: 1;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .note a:hover {
+            text-decoration: underline;
+        }
+
+        .note .time {
+            color: #3b82f6;
+            font-weight: 600;
+            margin-right: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+
+<body>
+    <div style="display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap">
+        <span id="backup-status" style="font-size:13px;opacity:.75"></span>
+        <button id="export">Export backup</button>
+        <button id="import">Import backup</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden />
+    </div>
+    <h1>Study list <span id="count"></span></h1>
+    <p id="empty" hidden>Nothing here yet. Open a video and click “Add to study list”.</p>
+    <ul id="list"></ul>
+
+    <!-- after <ul id="list"></ul> -->
+    <h2>Notes</h2>
+    <p id="notes-empty" hidden>No notes yet. Type one under any video.</p>
+    <div id="notes"></div>
+    <script type="module" src="./main.ts"></script>
+</body>
+
+
+
+</html>

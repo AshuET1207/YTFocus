@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Study Mode</title>
+    <style>
+        body {
+            width: 260px;
+            margin: 0;
+            padding: 16px;
+            font: 14px system-ui, sans-serif;
+        }
+
+        h1 {
+            font-size: 16px;
+            margin: 0 0 12px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Study Mode</h1>
+    <p style="margin:0 0 12px;font-size:13px;opacity:.85">
+        Today on YouTube: <strong id="today">0s</strong>
+    </p>
+    <p style="margin:0 0 12px;font-size:13px">
+        <span id="gate-status">Locked</span>
+        <button id="lock-now" hidden style="margin-left:8px;cursor:pointer">Lock now</button>
+    </p>
+    <label><input type="checkbox" data-key="hideShorts" /> Hide Shorts</label>
+    <label><input type="checkbox" data-key="hideRecs" /> Hide recommendations</label>
+    <label><input type="checkbox" data-key="hideComments" /> Hide comments</label>
+    <button id="open-library" style="margin-top:12px;width:100%;padding:8px;cursor:pointer">Open study library</button>
+    <script type="module" src="./main.ts"></script>
+</body>
+
+</html>

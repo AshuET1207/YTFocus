@@ -1,0 +1,69 @@
+/*
+ * ALL YouTube selectors live in this file. When YouTube changes its markup,
+ * this is the only file to fix. Each block is gated by an attribute that
+ * hide.ts sets on <html>. Requires :has() (Chrome 105+).
+ *
+ * SELECTOR CHECKLIST (tick after each YouTube redesign):
+ *  [ ] Shorts: sidebar  [ ] Shorts: home shelf  [ ] Shorts: search
+ *  [ ] Shorts: channel tab  [ ] Recs: home  [ ] Recs: watch sidebar
+ *  [ ] Recs: end screen  [ ] Comments
+ */
+
+/* ---------- SHORTS ---------- */
+
+/* sidebar entries (expanded + mini) */
+html[data-ys-no-shorts] ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html[data-ys-no-shorts] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+/* shelves on home / search / channel */
+html[data-ys-no-shorts] ytd-reel-shelf-renderer,
+html[data-ys-no-shorts] ytd-rich-shelf-renderer[is-shorts],
+html[data-ys-no-shorts] grid-shelf-view-model:has(a[href^="/shorts/"]),
+/* individual Short items in feeds and search results */
+html[data-ys-no-shorts] ytd-video-renderer:has(a[href^="/shorts/"]),
+html[data-ys-no-shorts] ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html[data-ys-no-shorts] ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[data-ys-no-shorts] ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html[data-ys-no-shorts] yt-lockup-view-model:has(a[href^="/shorts/"]),
+html[data-ys-no-shorts] ytm-shorts-lockup-view-model,
+html[data-ys-no-shorts] ytd-reel-item-renderer,
+/* channel page "Shorts" tab */
+html[data-ys-no-shorts] yt-tab-shape[tab-title="Shorts"],
+html[data-ys-no-shorts] tp-yt-paper-tab:has(> .tab-title[title="Shorts"]) {
+  display: none !important;
+}
+
+/* ---------- RECOMMENDATIONS ---------- */
+
+/* home feed (search bar and sidebar stay usable) */
+html[data-ys-no-recs] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+/* watch page "up next" column. #related only, so playlist panels survive */
+html[data-ys-no-recs] ytd-watch-flexy #related,
+/* end-of-video suggestions and cards */
+html[data-ys-no-recs] .ytp-endscreen-content,
+html[data-ys-no-recs] .ytp-ce-element,
+html[data-ys-no-recs] .ytp-suggestion-set,
+html[data-ys-no-recs] .ytp-fullscreen-grid {
+  display: none !important;
+}
+
+/* ---------- COMMENTS ---------- */
+
+html[data-ys-no-comments] ytd-comments,
+html[data-ys-no-comments] ytd-watch-flexy #comments {
+  display: none !important;
+}
+
+
+/* ---------- GATE: no flash before the content script decides ---------- */
+
+/* Hidden until gate.ts sets data-ys-ready; the animation is a failsafe that
+   reveals the page after 1.5s if the script never runs. */
+html:not([data-ys-ready]) body {
+  visibility: hidden;
+  animation: ys-failsafe 0s 1.5s forwards;
+}
+@keyframes ys-failsafe { to { visibility: visible; } }
+
+/* While locked the page underneath is unreachable, even by Tab. */
+html[data-ys-locked] body { visibility: hidden !important; }
+html[data-ys-locked] { overflow: hidden !important; }
